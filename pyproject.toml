@@ -1,0 +1,39 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "assistive-yolo-detector"
+version = "0.1.0"
+description = "Real-time local object detection with spatial audio feedback for the visually impaired using fine-tuned YOLO26."
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "numpy>=1.24",
+    "PyYAML>=6.0",
+    "opencv-python>=4.8",
+    "ultralytics>=8.4",
+    "onnxruntime>=1.18",
+    "pyttsx3>=2.90",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+    "pandas>=2.0",
+    "matplotlib>=3.7",
+]
+intel = [
+    "openvino>=2024.0",
+]
+
+[project.scripts]
+assistive-detect = "assistive_detector.pipeline:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+addopts = "-v"

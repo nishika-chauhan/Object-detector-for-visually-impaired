@@ -1,0 +1,114 @@
+# Default runtime configuration for real-time assistive object detection
+
+model:
+  # Path to fine-tuned weights (.pt, .onnx, or OpenVINO directory).
+  # Falls back to pretrained `yolo26n.pt` if you want a quick smoke test before Colab training.
+  path: "models/best.onnx"
+  fallback_path: "yolo26n.pt"
+  imgsz: 640
+  device: "cpu"
+  conf_threshold: 0.35
+  iou_threshold: 0.45
+  # YOLO26 supports native end-to-end NMS-free inference (nms: false) when exported end-to-end.
+  # Leave null to auto-use the model's default export setting.
+  nms: null
+  max_detections: 20
+
+camera:
+  source: 0          # Webcam index (0) or path to a video file for offline testing
+  width: 640
+  height: 480
+  fps_limit: 0       # 0 = run as fast as CPU allows
+
+display:
+  enabled: true
+  window_name: "Assistive Object Detector (Press Q to Quit)"
+  show_zones: true
+  show_fps: true
+  show_distance: true
+
+spatial:
+  # Normalized horizontal boundaries splitting frame into left | ahead | right.
+  # Using [0.33, 0.67] gives equal thirds; widen ahead slightly if preferred (e.g. 0.30, 0.70).
+  left_boundary: 0.33
+  right_boundary: 0.67
+  # Classes whose position is better anchored at bottom-center (ground contact)
+  ground_anchored_classes:
+    - pothole
+    - stairs
+    - curb
+    - manhole
+    - crosswalk
+
+distance:
+  enabled: true
+  # Horizontal/vertical focal length in pixels for pinhole baseline: d = (f_px * H_real) / h_px
+  # Run scripts/calibrate_camera.py on your webcam to replace this default estimate.
+  focal_length_px: 650.0
+  min_distance_m: 0.3
+  max_distance_m: 25.0
+  # Approximate real-world vertical height priors (meters) for geometric baseline.
+  # Flat ground markings (crosswalk, pothole) are treated cautiously or marked approximate.
+  height_priors_m:
+    person: 1.70
+    bicycle: 1.05
+    car: 1.50
+    motorcycle: 1.15
+    bus: 3.00
+    chair: 0.85
+    bench: 0.80
+    garbage_bin: 0.90
+    pole: 2.50
+    traffic_cone: 0.70
+    stairs: 1.20
+    manhole: 0.60
+    pothole: 0.40
+    curb: 0.18
+    crosswalk: 2.50
+  # Classes excluded from numeric distance speech unless explicitly calibrated on-site
+  suppress_distance_in_speech:
+    - crosswalk
+    - pothole
+
+announcements:
+  enabled: true
+  # Minimum seconds before repeating the same (class, zone) announcement
+  cooldown_seconds: 5.0
+  # Higher-priority hazards speak faster and can interrupt lower-priority chatter
+  hazard_cooldown_seconds: 3.0
+  # Minimum seconds between any two non-critical utterances
+  global_min_gap_seconds: 1.8
+  # Re-announce early if estimated distance drops by at least this fraction (e.g., 0.35 = 35% closer)
+  approach_ratio_threshold: 0.35
+  # Only announce objects closer than this distance (meters) if distance is known
+  max_announce_distance_m: 10.0
+  # Announce at most this many new objects per frame to prevent speech overload
+  max_per_frame: 2
+  # Require an object to appear in N consecutive frames before announcing (reduces flicker)
+  min_persistence_frames: 2
+  # Priority levels: higher number = more urgent
+  class_priority:
+    pothole: 10
+    stairs: 10
+    manhole: 10
+    car: 9
+    bus: 9
+    motorcycle: 8
+    curb: 8
+    bicycle: 7
+    pole: 6
+    traffic_cone: 6
+    crosswalk: 6
+    person: 5
+    garbage_bin: 4
+    bench: 4
+    chair: 4
+  default_priority: 3
+
+speech:
+  engine: "pyttsx3"   # Offline Windows SAPI5 / Linux espeak / macOS NSSpeech
+  rate_wpm: 185       # Slightly brisk speech for timely navigation alerts
+  volume: 1.0         # 0.0 to 1.0
+  voice_id: null      # Optional specific system voice id
+  max_queue_size: 4   # Drop stale low-priority messages if queue fills
+  print_to_console: true

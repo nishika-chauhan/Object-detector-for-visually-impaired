@@ -1,0 +1,22 @@
+# Core runtime dependencies (local CPU-only laptop)
+ultralytics>=8.4.0
+onnxruntime>=1.18.0
+opencv-python>=4.8.0
+pyttsx3>=2.90
+numpy>=1.24.0
+PyYAML>=6.0
+
+# Evaluation, plots & benchmarking
+pandas>=2.0.0
+matplotlib>=3.7.0
+scipy>=1.10.0
+
+# Testing
+pytest>=8.0.0
+
+# Optional: Faster CPU inference on Intel laptops (uncomment if desired)
+# openvino>=2024.0.0
+
+# Optional: Exporting PyTorch weights to ONNX in local or Colab environment
+# onnx>=1.16.0
+# onnxslim>=0.1.31

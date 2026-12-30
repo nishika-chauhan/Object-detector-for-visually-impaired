@@ -1,0 +1,2 @@
+# Place downloaded trained weights from Google Drive here (best.onnx / best.pt).
+# Model binaries are ignored by .gitignore and must not be committed to GitHub.

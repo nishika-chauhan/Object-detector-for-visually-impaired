@@ -1,0 +1,27 @@
+# Unified Option A Navigation Dataset Configuration (Ultralytics YOLO format)
+# Backbone: ROD-Dataset (pedestrian-perspective urban obstacles)
+# Supplements: Roboflow Universe (pothole, curb, crosswalk)
+# Update `path` to your local folder or Google Drive folder before training/evaluating.
+
+path: data/unified_nav
+train: images/train
+val: images/val
+test: images/test
+
+nc: 15
+names:
+  0: person
+  1: bicycle
+  2: car
+  3: motorcycle
+  4: bus
+  5: chair
+  6: bench
+  7: garbage_bin
+  8: pole
+  9: traffic_cone
+  10: stairs
+  11: manhole
+  12: pothole
+  13: curb
+  14: crosswalk

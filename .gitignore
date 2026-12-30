@@ -1,0 +1,31 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.venv/
+dist/
+build/
+
+# Datasets & archives (keep in Google Drive, never commit to GitHub)
+data/
+datasets/
+*.zip
+*.tar
+*.tar.gz
+
+# Model weights & exports (keep in Google Drive, copy locally into models/)
+models/*.pt
+models/*.onnx
+models/*_openvino_model/
+*.pt
+*.onnx
+
+# Outputs & training logs
+outputs/
+runs/
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+.vscode/

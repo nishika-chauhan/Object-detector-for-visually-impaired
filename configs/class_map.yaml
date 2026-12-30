@@ -1,0 +1,111 @@
+# Source-to-unified class mapping for scripts/prepare_dataset.py (Option A)
+# Matching is case-insensitive after trimming whitespace and replacing "_"/"-" with spaces.
+# Any source class not listed here is safely skipped when merging.
+
+target_classes:
+  0: person
+  1: bicycle
+  2: car
+  3: motorcycle
+  4: bus
+  5: chair
+  6: bench
+  7: garbage_bin
+  8: pole
+  9: traffic_cone
+  10: stairs
+  11: manhole
+  12: pothole
+  13: curb
+  14: crosswalk
+
+# Synonyms mapped onto each unified target class name
+synonyms:
+  person:
+    - person
+    - pedestrian
+    - people
+    - human
+    - man
+    - woman
+  bicycle:
+    - bicycle
+    - bike
+    - cyclist
+  car:
+    - car
+    - automobile
+    - vehicle
+    - taxi
+    - van
+    - suv
+  motorcycle:
+    - motorcycle
+    - motorbike
+    - scooter
+  bus:
+    - bus
+    - transit bus
+  chair:
+    - chair
+    - seat
+    - stool
+  bench:
+    - bench
+    - park bench
+  garbage_bin:
+    - garbage bin
+    - dustbin
+    - trash bin
+    - trash can
+    - waste bin
+    - bin
+    - dumpster
+  pole:
+    - pole
+    - electrical pole
+    - electric pole
+    - utility pole
+    - light pole
+    - lamp post
+    - streetlight
+    - sign pole
+    - bollard
+    - traffic pole
+  traffic_cone:
+    - traffic cone
+    - cone
+    - safety cone
+  stairs:
+    - stairs
+    - stair
+    - staircase
+    - steps
+    - stairs up
+    - stairs down
+  manhole:
+    - manhole
+    - manhole cover
+    - sewer cover
+    - drain
+    - open manhole
+  pothole:
+    - pothole
+    - pot hole
+    - road pothole
+    - road damage
+    - hole
+  curb:
+    - curb
+    - kerb
+    - curb up
+    - curb down
+    - sidewalk edge
+    - curb cut
+    - curb ramp
+  crosswalk:
+    - crosswalk
+    - pedestrian crosswalk
+    - zebra cross
+    - zebra crossing
+    - crossing

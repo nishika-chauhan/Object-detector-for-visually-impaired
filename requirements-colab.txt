@@ -1,0 +1,9 @@
+# Lightweight training/export dependencies for Google Colab (excludes local TTS & GUI packages)
+ultralytics>=8.4.0
+onnx>=1.16.0
+onnxslim>=0.1.31
+onnxruntime>=1.18.0
+PyYAML>=6.0
+pandas>=2.0.0
+matplotlib>=3.7.0
+scipy>=1.10.0
