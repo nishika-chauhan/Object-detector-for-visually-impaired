@@ -1,0 +1,2 @@
+# Optional: Copy best.onnx downloaded from Google Drive here before building locally.
+# Ignored by .gitignore (users can also import best.onnx directly inside the app!).

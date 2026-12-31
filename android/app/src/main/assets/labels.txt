@@ -1,0 +1,15 @@
+person
+bicycle
+car
+motorcycle
+bus
+chair
+bench
+garbage_bin
+pole
+traffic_cone
+stairs
+manhole
+pothole
+curb
+crosswalk

@@ -14,6 +14,7 @@ A transparent, local-first assistive prototype that detects navigation-critical 
 | **Google Drive** | **Dataset only** (`MyDrive/ROD_YOLO26`) and **training outputs** (`MyDrive/ROD_YOLO26_runs/`). Never pushed to GitHub. |
 | **Google Colab (T4 GPU)** | Clones/pulls the latest code from GitHub, mounts Google Drive, runs `scripts/train.py`, `scripts/evaluate.py`, and `scripts/export_model.py`, and writes checkpoints/ONNX exports back to Drive. |
 | **Local Laptop (CPU-only)** | Clones this repo, drops `best.onnx` from Drive into `models/` (gitignored), and runs offline webcam inference & benchmarking. |
+| **Android Mobile App (`android/`)** | Native Kotlin + Compose + CameraX + ONNX Runtime app running `best.onnx` on-device with offline TTS, haptics, and minimal hands-free TalkBack-accessible UI (APK built automatically via GitHub Actions). |
 
 ---
 

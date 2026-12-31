@@ -14,10 +14,16 @@ datasets/
 *.tar
 *.tar.gz
 
-# Model weights & exports (keep in Google Drive, copy locally into models/)
+# Model weights & exports (keep in Google Drive, copy locally into models/ or android assets/)
 models/*.pt
 models/*.onnx
 models/*_openvino_model/
+android/app/src/main/assets/*.onnx
+android/app/src/main/assets/*.tflite
+android/.gradle/
+android/build/
+android/app/build/
+android/local.properties
 *.pt
 *.onnx
 
